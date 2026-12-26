@@ -1,0 +1,16 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Angular / Node
+client/node_modules/
+client/dist/
+client/.angular/
+
+# OS / Misc
+.DS_Store
+Thumbs.db
