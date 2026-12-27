@@ -1,4 +1,4 @@
-﻿using RemoteJobFinder.Models;
+using RemoteJobFinder.Models;
 
 namespace RemoteJobFinder.Api.Services;
 
@@ -14,6 +14,8 @@ public class JobAggregator
 
         return results
             .SelectMany(r => r)
+            .GroupBy(j => $"{j.Company.Trim().ToLowerInvariant()}|{j.Title.Trim().ToLowerInvariant()}")
+            .Select(g => g.First())
             .OrderByDescending(j => j.PostedAt ?? DateTimeOffset.MinValue)
             .Take(100)
             .ToList();
