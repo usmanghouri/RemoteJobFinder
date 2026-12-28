@@ -14,3 +14,14 @@
 .tags span { background: #eef; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
 .meta { display: flex; gap: 12px; color: #666; font-size: 0.8rem; }
 footer { margin-top: 32px; color: #666; font-size: 0.85rem; }
+.logo-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  background: #e5e7eb;
+  color: #374151;
+}

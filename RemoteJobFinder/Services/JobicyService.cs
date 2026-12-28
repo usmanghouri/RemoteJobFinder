@@ -21,9 +21,6 @@ public class JobicyService : IJobProvider
 
     public async Task<List<JobDto>> GetJobsAsync(string? query, string? category, CancellationToken ct)
     {
-        // Jobicy's categories differ from Remotive's, so skip it when one is chosen
-        if (!string.IsNullOrWhiteSpace(category)) return new List<JobDto>();
-
         var q = query?.Trim() ?? "";
 
         // Jobicy's keyword search accepts 3-50 characters

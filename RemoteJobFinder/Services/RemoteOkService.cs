@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.Memory;
 using RemoteJobFinder.Models;
 using System.Globalization;
 using System.Text.Json;
@@ -21,10 +21,6 @@ public class RemoteOkService : IJobProvider
 
     public async Task<List<JobDto>> GetJobsAsync(string? query, string? category, CancellationToken ct)
     {
-        // RemoteOK has no categories, so when one is chosen we skip this source.
-        if (!string.IsNullOrWhiteSpace(category))
-            return new List<JobDto>();
-
         var all = await GetAllAsync(ct);
 
         if (string.IsNullOrWhiteSpace(query))

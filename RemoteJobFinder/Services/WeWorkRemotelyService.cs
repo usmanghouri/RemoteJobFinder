@@ -33,9 +33,6 @@ public class WeWorkRemotelyService : IJobProvider
 
     public async Task<List<JobDto>> GetJobsAsync(string? query, string? category, CancellationToken ct)
     {
-        // WWR's categories differ from Remotive's, so skip it when one is chosen
-        if (!string.IsNullOrWhiteSpace(category)) return new List<JobDto>();
-
         var all = await GetAllAsync(ct);
         return string.IsNullOrWhiteSpace(query)
             ? all

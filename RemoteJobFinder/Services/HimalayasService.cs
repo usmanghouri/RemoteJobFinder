@@ -24,9 +24,6 @@ public class HimalayasService : IJobProvider
 
     public async Task<List<JobDto>> GetJobsAsync(string? query, string? category, CancellationToken ct)
     {
-        // Himalayas has no categories like Remotive's, so skip it when one is chosen
-        if (!string.IsNullOrWhiteSpace(category)) return new List<JobDto>();
-
         var q = query?.Trim() ?? "";
         var cacheKey = $"himalayas:{q.ToLowerInvariant()}";
         if (_cache.TryGetValue(cacheKey, out List<JobDto>? cached) && cached is not null)
