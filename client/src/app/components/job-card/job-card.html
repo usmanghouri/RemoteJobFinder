@@ -1,0 +1,35 @@
+<article class="card">
+  <div class="card-head">
+    @if (job().companyLogo) {
+      <img [src]="job().companyLogo" [alt]="job().company" />
+    }
+    <div class="title">
+      <h3>{{ job().title }}</h3>
+      <p class="company">{{ job().company }} · {{ job().location }}</p>
+    </div>
+    @if (matchScore() !== null) {
+      <span class="pct" [class]="scoreClass()">{{ matchScore() }}% match</span>
+    }
+  </div>
+
+  @if (reasons().length > 0) {
+    <ul class="reasons">
+      @for (r of reasons(); track $index) { <li>{{ r }}</li> }
+    </ul>
+  }
+
+  <div class="tags">
+    @for (t of job().tags.slice(0, 5); track $index) { <span>{{ t }}</span> }
+  </div>
+
+  <p class="meta">
+    @if (job().salary) { <span>{{ job().salary }}</span> }
+    @if (job().postedAt) { <span>{{ job().postedAt | date: 'mediumDate' }}</span> }
+    <span>via {{ job().source }}</span>
+  </p>
+
+  <div class="actions">
+    <a [href]="job().url" target="_blank" rel="noopener">View job</a>
+    <button (click)="letter.emit(job())">Write cover letter</button>
+  </div>
+</article>

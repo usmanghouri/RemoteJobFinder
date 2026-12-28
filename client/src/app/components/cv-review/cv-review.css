@@ -1,0 +1,20 @@
+:host { display: block; max-width: 800px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+h2, h3 { margin: 0; }
+h3 { margin-top: 12px; }
+label { font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+textarea, input[type='text'], input:not([type]) { width: 100%; padding: 8px; box-sizing: border-box; font-family: inherit; }
+.primary { margin-top: 8px; padding: 10px; cursor: pointer; }
+.hint { color: #777; font-size: 0.85rem; margin: 0; }
+.status { color: #555; margin: 0; }
+.error { color: #b00020; }
+.score { font-size: 3rem; font-weight: 700; }
+.score span { font-size: 1rem; font-weight: 400; color: #777; }
+.score.good { color: #1a7f37; }
+.score.ok { color: #b7791f; }
+.score.low { color: #b00020; }
+.summary { margin: 0; }
+.cat-head { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; }
+.bar { background: #eee; border-radius: 4px; height: 8px; overflow: hidden; margin: 4px 0; }
+.fill { background: #4a6cf7; height: 100%; }
+.comment { margin: 0 0 8px; color: #555; font-size: 0.85rem; }

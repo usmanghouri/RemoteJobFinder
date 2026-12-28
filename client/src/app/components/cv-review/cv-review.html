@@ -1,0 +1,56 @@
+<section class="card">
+  <h2>CV review</h2>
+  <p class="hint">
+    Upload a PDF, DOCX or TXT file (max 5 MB), or paste your CV text. The file is not saved on
+    this server, but its text is sent to an AI service to produce the review.
+  </p>
+
+  <input type="file" accept=".pdf,.docx,.txt" (change)="onFileSelected($event)" [disabled]="uploading()" />
+  @if (uploading()) { <p class="status">Reading file...</p> }
+  @if (fileName()) { <p class="status">Loaded: <strong>{{ fileName() }}</strong></p> }
+  @if (notice()) { <p class="status">{{ notice() }}</p> }
+
+  <label>CV text</label>
+  <textarea
+    rows="12"
+    [ngModel]="cv.cvText()"
+    (ngModelChange)="cv.cvText.set($event)"
+    placeholder="Or paste your CV text here..."></textarea>
+
+  <label>Target role (optional)</label>
+  <input [(ngModel)]="targetRole" placeholder="e.g. Junior .NET Developer" />
+
+  <button class="primary" (click)="review()" [disabled]="reviewing() || uploading()">
+    {{ reviewing() ? 'Reviewing...' : 'Review my CV' }}
+  </button>
+
+  @if (error()) { <p class="error">{{ error() }}</p> }
+</section>
+
+@if (result(); as r) {
+  <section class="card result">
+    <div class="score" [class]="scoreClass(r.score)">{{ r.score }}<span>/100</span></div>
+    <p class="summary">{{ r.summary }}</p>
+
+    <h3>Category scores</h3>
+    @for (c of r.categories; track c.name) {
+      <div class="cat">
+        <div class="cat-head"><span>{{ c.name }}</span><span>{{ c.score }}/10</span></div>
+        <div class="bar"><div class="fill" [style.width.%]="c.score * 10"></div></div>
+        <p class="comment">{{ c.comment }}</p>
+      </div>
+    }
+
+    <h3>Strengths</h3>
+    <ul>
+      @for (s of r.strengths; track $index) { <li>{{ s }}</li> }
+    </ul>
+
+    <h3>Improvements</h3>
+    <ul>
+      @for (i of r.improvements; track $index) { <li>{{ i }}</li> }
+    </ul>
+
+    <p class="hint">AI feedback is a guide, not a verdict. Scores can vary between runs.</p>
+  </section>
+}

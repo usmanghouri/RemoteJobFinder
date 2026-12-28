@@ -1,0 +1,23 @@
+:host { display: block; max-width: 900px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; }
+.chat-page { display: flex; flex-direction: column; gap: 10px; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+h2 { margin: 0; }
+button { padding: 8px 12px; cursor: pointer; }
+.primary { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; }
+.label { color: #777; }
+.chip { background: #eef; padding: 3px 10px; border-radius: 12px; }
+.messages { display: flex; flex-direction: column; gap: 14px; height: 60vh; overflow-y: auto; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+.row { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.row.me { align-items: flex-end; }
+.bubble { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 10px 14px; max-width: 85%; }
+.bubble.me { background: #e3ecff; border-color: #c9d8ff; }
+.bubble p { margin: 0; white-space: pre-wrap; }
+.results { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggestions button { border: 1px solid #aab; background: #fff; border-radius: 16px; font-size: 0.85rem; }
+.status { color: #555; margin: 0; }
+.error { color: #b00020; margin: 0; }
+.composer { display: flex; gap: 8px; }
+.composer input { flex: 1; padding: 10px; font-family: inherit; }
+.hint { color: #777; font-size: 0.8rem; margin: 0; }

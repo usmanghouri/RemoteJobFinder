@@ -1,0 +1,114 @@
+@if (stage() === 'setup') {
+  <section class="card">
+    <h2>Mock interview</h2>
+    <p class="hint">
+      Practise {{ totalQuestions() }} interview questions, then get a scored report you can download as
+      a PDF. Your answers are sent to an AI service to generate questions and feedback.
+    </p>
+
+    <label>Role you are practising for</label>
+    <input [(ngModel)]="role" placeholder="e.g. Junior .NET Developer" />
+
+    <label>Level</label>
+    <select [(ngModel)]="level">
+      <option value="junior">Junior</option>
+      <option value="mid">Mid-level</option>
+      <option value="senior">Senior</option>
+    </select>
+
+    <label class="check">
+      <input type="checkbox" [(ngModel)]="useCv" [disabled]="!cv.cvText().trim()" />
+      Tailor the questions to my CV
+      @if (!cv.cvText().trim()) {
+        <span class="hint">(upload a CV on the CV review page first)</span>
+      }
+    </label>
+
+    <button class="primary" (click)="start()" [disabled]="loading()">Start interview</button>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+  </section>
+}
+
+@if (stage() === 'chat') {
+  <section class="card">
+    <div class="top">
+      <h2>{{ role }} interview</h2>
+      @if (questionNumber() > 0) {
+        <span class="badge">Question {{ questionNumber() }} of {{ totalQuestions() }}</span>
+      }
+    </div>
+
+    <div class="chat">
+      @for (t of history(); track $index) {
+        <div class="bubble" [class.me]="t.speaker === 'candidate'">
+          <strong>{{ t.speaker === 'interviewer' ? 'Interviewer' : 'You' }}</strong>
+          <p>{{ t.text }}</p>
+        </div>
+      }
+      @if (loading()) { <p class="status">Thinking...</p> }
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+      <button (click)="retry()">Try again</button>
+    }
+
+    <textarea
+      rows="5"
+      [(ngModel)]="answer"
+      (keydown.control.enter)="send()"
+      [disabled]="loading() || !canAnswer()"
+      placeholder="Type your answer... (Ctrl+Enter to send)"></textarea>
+
+    <div class="actions">
+      <button class="primary" (click)="send()" [disabled]="loading() || !canAnswer() || !answer.trim()">
+        Send answer
+      </button>
+      <button (click)="finish()" [disabled]="loading() || answeredCount() === 0">
+        Finish and get report
+      </button>
+    </div>
+  </section>
+}
+
+@if (stage() === 'report') {
+  @if (report(); as r) {
+    <section class="card">
+      <h2>Interview report: {{ r.role }}</h2>
+      <div class="score" [class]="scoreClass(r.score)">{{ r.score }}<span>/100</span></div>
+      <p class="hint">Based on {{ r.questions.length }} answered question(s).</p>
+      <p>{{ r.summary }}</p>
+
+      <h3>Strengths</h3>
+      <ul>
+        @for (s of r.strengths; track $index) { <li>{{ s }}</li> }
+      </ul>
+
+      <h3>Areas to improve</h3>
+      <ul>
+        @for (i of r.improvements; track $index) { <li>{{ i }}</li> }
+      </ul>
+
+      <h3>Question by question</h3>
+      @for (q of r.questions; track q.number) {
+        <div class="qcard">
+          <p class="q"><strong>Q{{ q.number }}.</strong> {{ q.question }}</p>
+          <p class="a">Your answer: {{ q.answer }}</p>
+          <p><strong>{{ q.score }}/10</strong>. {{ q.feedback }}</p>
+          @if (q.tip) { <p class="tip">Tip: {{ q.tip }}</p> }
+        </div>
+      }
+
+      <p class="hint">AI feedback is a practice guide. Scores can vary between runs.</p>
+
+      @if (error()) { <p class="error">{{ error() }}</p> }
+
+      <div class="actions">
+        <button class="primary" (click)="downloadPdf()" [disabled]="downloading()">
+          {{ downloading() ? 'Creating PDF...' : 'Download PDF report' }}
+        </button>
+        <button (click)="newInterview()">New interview</button>
+      </div>
+    </section>
+  }
+}

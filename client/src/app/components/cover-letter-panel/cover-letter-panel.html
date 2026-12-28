@@ -1,0 +1,39 @@
+<div class="backdrop" (click)="closed.emit()">
+  <div class="panel" (click)="$event.stopPropagation()">
+    <header>
+      <h2>Cover letter</h2>
+      <button class="close" (click)="closed.emit()" aria-label="Close">×</button>
+    </header>
+
+    <p class="for">For: <strong>{{ job().title }}</strong> at {{ job().company }}</p>
+
+    <label>Your CV (paste text)</label>
+    <textarea
+      rows="8"
+      [ngModel]="cv.cvText()"
+      (ngModelChange)="cv.cvText.set($event)"
+      placeholder="Paste your CV text here..."></textarea>
+
+    <label>Tone</label>
+    <select [(ngModel)]="tone">
+      <option value="professional">Professional</option>
+      <option value="friendly">Friendly</option>
+      <option value="confident">Confident</option>
+    </select>
+
+    <button class="primary" (click)="generate()" [disabled]="loading()">
+      {{ loading() ? 'Writing...' : 'Generate cover letter' }}
+    </button>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (letter()) {
+      <label>Your draft (you can edit it)</label>
+      <textarea rows="14" [ngModel]="letter()" (ngModelChange)="letter.set($event)"></textarea>
+      <button (click)="copy()">{{ copied() ? 'Copied!' : 'Copy' }}</button>
+      <p class="hint">AI drafts can contain mistakes. Check every detail before sending.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<section class="search-bar">
+  <input
+    [(ngModel)]="query"
+    (keyup.enter)="search()"
+    placeholder="Search jobs, e.g. angular, .net, designer" />
+
+  <select [(ngModel)]="category">
+    @for (c of categories; track c.value) {
+      <option [value]="c.value">{{ c.label }}</option>
+    }
+  </select>
+
+  <button (click)="search()" [disabled]="loading()">Search</button>
+</section>
+
+@if (loading()) {
+  <p class="status">Loading jobs...</p>
+}
+@if (error()) {
+  <p class="status error">{{ error() }}</p>
+}
+@if (searched() && !loading() && !error() && jobs().length === 0) {
+  <p class="status">No jobs found. Try a different search.</p>
+}
+
+<div class="grid">
+  @for (job of jobs(); track job.id) {
+    <article class="card">
+      <div class="card-head">
+        @if (job.companyLogo) {
+          <img [src]="job.companyLogo" [alt]="job.company" />
+        }
+        <div>
+          <h3>{{ job.title }}</h3>
+          <p class="company">{{ job.company }} · {{ job.location }}</p>
+        </div>
+      </div>
+
+      <div class="tags">
+        @for (t of job.tags.slice(0, 5); track $index) {
+          <span>{{ t }}</span>
+        }
+      </div>
+
+      <p class="meta">
+        @if (job.salary) { <span>{{ job.salary }}</span> }
+        @if (job.postedAt) { <span>{{ job.postedAt | date: 'mediumDate' }}</span> }
+        <span>via {{ job.source }}</span>
+      </p>
+
+      <a [href]="job.url" target="_blank" rel="noopener">View job</a>
+      <button class="letter-btn" (click)="selectedJob.set(job)">Write cover letter</button>
+    </article>
+  }
+</div>
+
+<footer>
+  Jobs provided by
+  <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>,
+  <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>,
+  <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a>,
+  <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and
+  <a href="https://weworkremotely.com" target="_blank" rel="noopener">We Work Remotely</a>.
+</footer>
+@if (selectedJob(); as job) {
+  <app-cover-letter-panel [job]="job" (closed)="selectedJob.set(null)" />
+}

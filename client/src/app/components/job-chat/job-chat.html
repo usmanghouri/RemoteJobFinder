@@ -1,0 +1,72 @@
+<div class="chat-page">
+  <header class="head">
+    <h2>Job assistant</h2>
+    <button (click)="newSearch()">New search</button>
+  </header>
+
+  @if (filterChips().length > 0) {
+    <div class="chips">
+      <span class="label">Searching for:</span>
+      @for (c of filterChips(); track $index) {
+        <span class="chip">{{ c }}</span>
+      }
+    </div>
+  }
+
+  <div class="messages" #scrollBox>
+    @for (m of messages(); track $index) {
+      <div class="row" [class.me]="m.role === 'user'">
+        <div class="bubble" [class.me]="m.role === 'user'">
+          <p>{{ m.text }}</p>
+        </div>
+
+        @if (m.jobs && m.jobs.length > 0) {
+          <div class="results">
+            @for (j of m.jobs; track j.job.id) {
+              <app-job-card
+                [job]="j.job"
+                [matchScore]="j.matchScore"
+                [reasons]="j.reasons"
+                (letter)="selectedJob.set($event)" />
+            }
+          </div>
+        }
+
+        @if (m.suggestions && m.suggestions.length > 0 && $last && !loading()) {
+          <div class="suggestions">
+            @for (s of m.suggestions; track $index) {
+              <button (click)="send(s)">{{ s }}</button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (loading()) {
+      <p class="status">Searching...</p>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="composer">
+    <input
+      [(ngModel)]="draft"
+      (keydown.enter)="send()"
+      [disabled]="loading()"
+      maxlength="500"
+      placeholder="e.g. I am searching for a mid level .NET developer role" />
+    <button class="primary" (click)="send()" [disabled]="loading() || draft.trim().length < 2">Send</button>
+  </div>
+
+  <p class="hint">
+    Your messages are sent to an AI service to set the search filters. Jobs come from Remotive, Remote OK,
+  Himalayas, Jobicy and We Work Remotely, and are never made up by the AI.
+  </p>
+</div>
+
+@if (selectedJob(); as job) {
+  <app-cover-letter-panel [job]="job" (closed)="selectedJob.set(null)" />
+}
